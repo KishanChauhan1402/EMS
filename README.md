@@ -21,7 +21,7 @@ Install these first:
 2. [Node.js LTS](https://nodejs.org) (check with `node -v`)
 3. SQL Server (Express edition is fine) and SQL Server Management Studio (SSMS)
 4. Git
-5. Optional: Visual Studio 2022+ (for the API), Postman (for API testing)
+5. Optional: Visual Studio 2022+ (to run the API from the IDE)
 
 ---
 
@@ -123,11 +123,12 @@ All endpoints except `Login` need the header `Authorization: Bearer <token>`.
 | 6 | DeleteEmployee | DELETE | `/api/Employee/DeleteEmployee/{id}` | Soft delete (`IsDeleted = 1`) |
 | 7 | CreateUser | POST | `/api/Auth/CreateUser` | Create another login user (needs a token) |
 
-### Test with Postman
+### Test with Swagger
 
-1. Import `postman/EMS_API.postman_collection.json`.
-2. Run **1. Login**. It saves the token automatically.
-3. Run the other requests in order. Run **3. AddEmployee** before 4, 5 and 6, so the new employee's id is saved.
+1. Open https://localhost:7235/swagger
+2. Run **POST /api/Auth/Login** with `{ "username": "admin", "password": "Admin@123" }` and copy the token.
+3. Click **Authorize** (top right), paste the token, then click **Authorize** and **Close**.
+4. Run the other APIs.
 
 ---
 
@@ -153,7 +154,6 @@ EMS
 ├── EMS API/           ASP.NET Core Web API (Controllers, DTOs, Data, Models)
 ├── ems-client/        React frontend (src/pages: Login, Employees, EmployeeForm)
 ├── database/          EMSDB_Script.sql
-├── postman/           EMS_API.postman_collection.json
 └── docs/screenshots/  Application screenshots
 ```
 
